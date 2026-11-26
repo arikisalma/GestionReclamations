@@ -2,7 +2,6 @@
 package com.reclamation.dao;
 
 import com.reclamation.entity.User;
-import com.reclamation.util.DBConnection;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

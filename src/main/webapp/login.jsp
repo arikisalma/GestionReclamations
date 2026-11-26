@@ -1,6 +1,5 @@
 
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -11,7 +10,7 @@
 
     <h1>Connexion</h1>
 
-    <form action="${pageContext.request.contextPath}/login" method="post">
+    <form action="#" method="post">
 
         <label>Email :</label>
         <input type="email" name="email" required>
@@ -25,8 +24,7 @@
 
     </form>
 
-    <p>
-        Pas encore de compte ?
+    <p>Vous n'avez pas de compte ?
         <a href="register.jsp">Créer un compte</a>
     </p>
 

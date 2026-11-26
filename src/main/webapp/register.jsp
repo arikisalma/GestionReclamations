@@ -1,6 +1,5 @@
 
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -11,7 +10,7 @@
 
     <h1>Créer un compte</h1>
 
-    <form action="${pageContext.request.contextPath}/register" method="post">
+    <form action="#" method="post">
 
         <label>Nom :</label>
         <input type="text" name="nom" required>
@@ -33,8 +32,7 @@
 
     </form>
 
-    <p>
-        Déjà inscrit ?
+    <p>Vous avez déjà un compte ?
         <a href="login.jsp">Se connecter</a>
     </p>
 
