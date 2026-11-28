@@ -1,4 +1,3 @@
-
 package com.reclamation.controller;
 
 import com.reclamation.entity.User;
@@ -19,8 +18,14 @@ public class LoginServlet extends HttpServlet {
     private final UserService userService = new UserService();
 
     @Override
-    protected void doPost(HttpServletRequest request,
-                          HttpServletResponse response)
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        request.getRequestDispatcher("/login.jsp").forward(request, response);
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
         request.setCharacterEncoding("UTF-8");
@@ -28,34 +33,27 @@ public class LoginServlet extends HttpServlet {
         String email = request.getParameter("email");
         String password = request.getParameter("password");
 
-        User user = userService.connecter(email, password);
+        User utilisateur = userService.login(email, password);
 
-        if (user != null) {
+        if (utilisateur == null) {
+            request.setAttribute("erreur", "Email ou mot de passe incorrect.");
+            request.getRequestDispatcher("/login.jsp").forward(request, response);
+            return;
+        }
 
-            HttpSession oldSession = request.getSession(false);
+        HttpSession ancienneSession = request.getSession(false);
 
-            if (oldSession != null) {
-                oldSession.invalidate();
-            }
+        if (ancienneSession != null) {
+            ancienneSession.invalidate();
+        }
 
-            HttpSession session = request.getSession(true);
+        HttpSession session = request.getSession(true);
+        session.setAttribute("user", utilisateur);
 
-            session.setAttribute("user", user);
-
-            if ("ADMIN".equals(user.getRole())) {
-                response.sendRedirect(
-                        request.getContextPath() + "/admin/dashboard.jsp"
-                );
-            } else {
-                response.sendRedirect(
-                        request.getContextPath() + "/user/dashboard.jsp"
-                );
-            }
-
+        if ("ADMIN".equals(utilisateur.getRole())) {
+            response.sendRedirect(request.getContextPath() + "/admin/reclamations");
         } else {
-            response.sendRedirect(
-                    request.getContextPath() + "/login.jsp?error=1"
-            );
+            response.sendRedirect(request.getContextPath() + "/user/reclamations");
         }
     }
 }

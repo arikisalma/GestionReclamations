@@ -1,11 +1,8 @@
-
 package com.reclamation.filter;
 
 import com.reclamation.entity.User;
 
-import jakarta.servlet.Filter;
-import jakarta.servlet.FilterChain;
-import jakarta.servlet.ServletException;
+import jakarta.servlet.*;
 import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -13,12 +10,12 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 
-@WebFilter(urlPatterns = "/admin/*")
+@WebFilter("/admin/*")
 public class AdminFilter implements Filter {
 
     @Override
-    public void doFilter(jakarta.servlet.ServletRequest request,
-                         jakarta.servlet.ServletResponse response,
+    public void doFilter(ServletRequest request,
+                         ServletResponse response,
                          FilterChain chain)
             throws IOException, ServletException {
 
@@ -27,16 +24,16 @@ public class AdminFilter implements Filter {
 
         HttpSession session = req.getSession(false);
 
-        User user = null;
+        User utilisateur = (session == null)
+                ? null
+                : (User) session.getAttribute("user");
 
-        if (session != null) {
-            user = (User) session.getAttribute("user");
+        if (utilisateur == null || !"ADMIN".equals(utilisateur.getRole())) {
+            res.sendError(HttpServletResponse.SC_FORBIDDEN,
+                    "Accès réservé à l'administrateur.");
+            return;
         }
 
-        if (user == null || !"ADMIN".equals(user.getRole())) {
-            res.sendRedirect(req.getContextPath() + "/login.jsp");
-        } else {
-            chain.doFilter(request, response);
-        }
+        chain.doFilter(request, response);
     }
 }

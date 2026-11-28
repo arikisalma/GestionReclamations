@@ -1,4 +1,3 @@
-
 package com.reclamation.filter;
 
 import com.reclamation.entity.User;
@@ -13,7 +12,7 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 
-@WebFilter(urlPatterns = {"/user/*", "/admin/*"})
+@WebFilter({"/user/*", "/admin/*"})
 public class AuthenticationFilter implements Filter {
 
     @Override
@@ -27,16 +26,15 @@ public class AuthenticationFilter implements Filter {
 
         HttpSession session = req.getSession(false);
 
-        User user = null;
+        User utilisateur = (session == null)
+                ? null
+                : (User) session.getAttribute("user");
 
-        if (session != null) {
-            user = (User) session.getAttribute("user");
-        }
-
-        if (user == null) {
+        if (utilisateur == null) {
             res.sendRedirect(req.getContextPath() + "/login.jsp");
-        } else {
-            chain.doFilter(request, response);
+            return;
         }
+
+        chain.doFilter(request, response);
     }
 }

@@ -1,111 +1,154 @@
 
 package com.reclamation.service;
 
-import com.reclamation.dao.UserDAO;
+import com.reclamation.dao.UserDao;
 import com.reclamation.entity.User;
 
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
+
+import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.util.Base64;
+import java.util.List;
 
 public class UserService {
 
-    private final UserDAO userDAO = new UserDAO();
+    private final UserDao userDao = new UserDao();
 
-    public boolean inscrire(User user) {
+    private static final int ITERATIONS = 120000;
+    private static final int KEY_LENGTH = 256;
+    private static final int SALT_LENGTH = 16;
 
-        if (user == null ||
-                user.getNom() == null ||
-                user.getPrenom() == null ||
-                user.getEmail() == null ||
-                user.getPassword() == null) {
-            return false;
+    // INSCRIPTION
+    public void register(User user) {
+
+        if (user == null) {
+            throw new IllegalArgumentException("Utilisateur invalide.");
         }
 
-        if (user.getNom().isBlank() ||
-                user.getPrenom().isBlank() ||
-                user.getEmail().isBlank() ||
-                user.getPassword().isBlank()) {
-            return false;
+        if (user.getEmail() == null || user.getEmail().trim().isEmpty()) {
+            throw new IllegalArgumentException("Email obligatoire.");
         }
 
-        if (userDAO.chercherParEmail(user.getEmail()) != null) {
-            return false;
+        if (user.getPasswordHash() == null || user.getPasswordHash().isEmpty()) {
+            throw new IllegalArgumentException("Mot de passe obligatoire.");
         }
 
-        user.setPassword(hasherMotDePasse(user.getPassword()));
+        if (userDao.findByEmail(user.getEmail()) != null) {
+            throw new IllegalArgumentException("Cet email existe déjà.");
+        }
+
+        // Le mot de passe reçu est en clair, on le hache avant stockage.
+        String hash = hashPassword(user.getPasswordHash());
+
+        user.setPasswordHash(hash);
         user.setRole("USER");
 
-        return userDAO.ajouter(user);
+        userDao.save(user);
     }
 
-    public User connecter(String email, String password) {
+    // CONNEXION
+    public User login(String email, String password) {
 
-        User user = userDAO.chercherParEmail(email);
+        if (email == null || email.trim().isEmpty()
+                || password == null || password.isEmpty()) {
+            return null;
+        }
 
-        if (user != null &&
-                verifierMotDePasse(password, user.getPassword())) {
+        User user = userDao.findByEmail(email);
+
+        if (user == null || user.getPasswordHash() == null) {
+            return null;
+        }
+
+        if (verifyPassword(password, user.getPasswordHash())) {
             return user;
         }
 
         return null;
     }
 
-    private String hasherMotDePasse(String password) {
+    // HACHAGE PBKDF2
+    private String hashPassword(String password) {
 
         try {
-            byte[] salt = new byte[16];
+            byte[] salt = new byte[SALT_LENGTH];
             new SecureRandom().nextBytes(salt);
 
-            int iterations = 120000;
-
             PBEKeySpec spec = new PBEKeySpec(
-                    password.toCharArray(), salt, iterations, 256
+                    password.toCharArray(),
+                    salt,
+                    ITERATIONS,
+                    KEY_LENGTH
             );
 
-            byte[] hash = SecretKeyFactory
-                    .getInstance("PBKDF2WithHmacSHA256")
-                    .generateSecret(spec)
-                    .getEncoded();
+            SecretKeyFactory factory =
+                    SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
 
+            byte[] hash = factory.generateSecret(spec).getEncoded();
             spec.clearPassword();
 
-            return iterations + ":" +
-                    Base64.getEncoder().encodeToString(salt) + ":" +
-                    Base64.getEncoder().encodeToString(hash);
+            return ITERATIONS + ":"
+                    + Base64.getEncoder().encodeToString(salt) + ":"
+                    + Base64.getEncoder().encodeToString(hash);
 
         } catch (Exception e) {
-            throw new IllegalStateException(e);
+            throw new RuntimeException("Erreur de hachage du mot de passe.", e);
         }
     }
 
-    private boolean verifierMotDePasse(String password, String stored) {
+    // VERIFICATION PBKDF2
+    private boolean verifyPassword(String password, String storedHash) {
 
         try {
-            String[] parts = stored.split(":");
+            String[] parts = storedHash.split(":");
+
+            if (parts.length != 3) {
+                return false;
+            }
 
             int iterations = Integer.parseInt(parts[0]);
             byte[] salt = Base64.getDecoder().decode(parts[1]);
             byte[] expectedHash = Base64.getDecoder().decode(parts[2]);
 
             PBEKeySpec spec = new PBEKeySpec(
-                    password.toCharArray(), salt,
-                    iterations, expectedHash.length * 8
+                    password.toCharArray(),
+                    salt,
+                    iterations,
+                    expectedHash.length * 8
             );
 
-            byte[] actualHash = SecretKeyFactory
-                    .getInstance("PBKDF2WithHmacSHA256")
-                    .generateSecret(spec)
-                    .getEncoded();
+            SecretKeyFactory factory =
+                    SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
 
+            byte[] actualHash = factory.generateSecret(spec).getEncoded();
             spec.clearPassword();
 
-            return java.security.MessageDigest
-                    .isEqual(expectedHash, actualHash);
+            return MessageDigest.isEqual(expectedHash, actualHash);
 
         } catch (Exception e) {
             return false;
         }
+    }
+
+    // RECHERCHER PAR ID
+    public User findById(Integer id) {
+        return userDao.findById(id);
+    }
+
+    // LISTER LES UTILISATEURS
+    public List<User> findAll() {
+        return userDao.findAll();
+    }
+
+    // MODIFIER
+    public void update(User user) {
+        userDao.update(user);
+    }
+
+    // SUPPRIMER
+    public void delete(Integer id) {
+        userDao.delete(id);
     }
 }

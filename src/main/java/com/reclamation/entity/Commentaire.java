@@ -1,7 +1,7 @@
+
 package com.reclamation.entity;
 
 import jakarta.persistence.*;
-
 import java.sql.Timestamp;
 
 @Entity
@@ -10,48 +10,74 @@ public class Commentaire {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
 
-    @Column(nullable = false, columnDefinition = "TEXT")
+    @Column(name = "contenu", nullable = false, columnDefinition = "TEXT")
     private String contenu;
 
     @Column(name = "date_creation", nullable = false)
-    private Timestamp dateCreation = new Timestamp(System.currentTimeMillis());
+    private Timestamp dateCreation =
+            new Timestamp(System.currentTimeMillis());
 
     // Auteur du commentaire
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "reclamation_id", nullable = false)
     private Reclamation reclamation;
 
+    // Constructeur vide obligatoire pour Hibernate
     public Commentaire() {
     }
 
-    public Commentaire(int id, String contenu,
-                       Timestamp dateCreation,
-                       User user, Reclamation reclamation) {
-        this.id = id;
+    // Constructeur avec paramètres
+    public Commentaire(String contenu, User user, Reclamation reclamation) {
         this.contenu = contenu;
-        this.dateCreation = dateCreation;
         this.user = user;
         this.reclamation = reclamation;
     }
 
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    // Getters et Setters
 
-    public String getContenu() { return contenu; }
-    public void setContenu(String contenu) { this.contenu = contenu; }
+    public Integer getId() {
+        return id;
+    }
 
-    public Timestamp getDateCreation() { return dateCreation; }
-    public void setDateCreation(Timestamp dateCreation) { this.dateCreation = dateCreation; }
+    public void setId(Integer id) {
+        this.id = id;
+    }
 
-    public User getUser() { return user; }
-    public void setUser(User user) { this.user = user; }
+    public String getContenu() {
+        return contenu;
+    }
 
-    public Reclamation getReclamation() { return reclamation; }
-    public void setReclamation(Reclamation reclamation) { this.reclamation = reclamation; }
+    public void setContenu(String contenu) {
+        this.contenu = contenu;
+    }
+
+    public Timestamp getDateCreation() {
+        return dateCreation;
+    }
+
+    public void setDateCreation(Timestamp dateCreation) {
+        this.dateCreation = dateCreation;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public Reclamation getReclamation() {
+        return reclamation;
+    }
+
+    public void setReclamation(Reclamation reclamation) {
+        this.reclamation = reclamation;
+    }
 }

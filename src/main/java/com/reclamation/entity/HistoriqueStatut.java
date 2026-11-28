@@ -1,56 +1,83 @@
+
 package com.reclamation.entity;
 
 import jakarta.persistence.*;
-
 import java.sql.Timestamp;
 
 @Entity
-@Table(name = "historique_statut")
+@Table(name = "historique_statuts")
 public class HistoriqueStatut {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
 
-    @Column(name = "ancien_statut", length = 20)
+    @Column(name = "ancien_statut", length = 30)
     private String ancienStatut;
 
-    @Column(name = "nouveau_statut", nullable = false, length = 20)
+    @Column(name = "nouveau_statut", nullable = false, length = 30)
     private String nouveauStatut;
 
     @Column(name = "date_modification", nullable = false)
-    private Timestamp dateModification = new Timestamp(System.currentTimeMillis());
+    private Timestamp dateModification =
+            new Timestamp(System.currentTimeMillis());
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "reclamation_id", nullable = false)
     private Reclamation reclamation;
 
+    // Constructeur vide obligatoire pour Hibernate
     public HistoriqueStatut() {
     }
 
-    public HistoriqueStatut(int id, String ancienStatut,
+    // Constructeur avec paramètres
+    public HistoriqueStatut(String ancienStatut,
                             String nouveauStatut,
-                            Timestamp dateModification,
                             Reclamation reclamation) {
-        this.id = id;
         this.ancienStatut = ancienStatut;
         this.nouveauStatut = nouveauStatut;
-        this.dateModification = dateModification;
         this.reclamation = reclamation;
     }
 
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    // Getters et Setters
 
-    public String getAncienStatut() { return ancienStatut; }
-    public void setAncienStatut(String ancienStatut) { this.ancienStatut = ancienStatut; }
+    public Integer getId() {
+        return id;
+    }
 
-    public String getNouveauStatut() { return nouveauStatut; }
-    public void setNouveauStatut(String nouveauStatut) { this.nouveauStatut = nouveauStatut; }
+    public void setId(Integer id) {
+        this.id = id;
+    }
 
-    public Timestamp getDateModification() { return dateModification; }
-    public void setDateModification(Timestamp dateModification) { this.dateModification = dateModification; }
+    public String getAncienStatut() {
+        return ancienStatut;
+    }
 
-    public Reclamation getReclamation() { return reclamation; }
-    public void setReclamation(Reclamation reclamation) { this.reclamation = reclamation; }
+    public void setAncienStatut(String ancienStatut) {
+        this.ancienStatut = ancienStatut;
+    }
+
+    public String getNouveauStatut() {
+        return nouveauStatut;
+    }
+
+    public void setNouveauStatut(String nouveauStatut) {
+        this.nouveauStatut = nouveauStatut;
+    }
+
+    public Timestamp getDateModification() {
+        return dateModification;
+    }
+
+    public void setDateModification(Timestamp dateModification) {
+        this.dateModification = dateModification;
+    }
+
+    public Reclamation getReclamation() {
+        return reclamation;
+    }
+
+    public void setReclamation(Reclamation reclamation) {
+        this.reclamation = reclamation;
+    }
 }

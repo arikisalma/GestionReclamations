@@ -1,22 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE hibernate-configuration PUBLIC
         "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
-        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+        "https://hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
 <hibernate-configuration>
     <session-factory>
 
         <!-- Connexion MySQL -->
-        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
-        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/gestion_reclamations?createDatabaseIfNotExist=true&amp;serverTimezone=UTC&amp;characterEncoding=UTF-8&amp;sslMode=DISABLED&amp;allowPublicKeyRetrieval=true</property>
-        <property name="hibernate.connection.username">root</property>
-        <property name="hibernate.connection.password">Hajar@25Mysql</property>
+        <property name="hibernate.connection.driver_class">
+            com.mysql.cj.jdbc.Driver
+        </property>
 
-        <!-- Hibernate -->
+        <property name="hibernate.connection.url">
+            jdbc:mysql://localhost:3306/gestion_reclamations?createDatabaseIfNotExist=true&amp;serverTimezone=UTC&amp;characterEncoding=UTF-8&amp;sslMode=DISABLED&amp;allowPublicKeyRetrieval=true
+        </property>
+
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">CHANGE_ME_LOCALLY</property>
+
+        <!-- Dialecte MySQL -->
+        <property name="hibernate.dialect">
+            org.hibernate.dialect.MySQLDialect
+        </property>
+
+        <!-- Mise à jour de la base sans supprimer les données -->
         <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Affichage SQL -->
         <property name="hibernate.show_sql">true</property>
         <property name="hibernate.format_sql">true</property>
 
-        <!-- Entités mappées -->
+        <!-- Entités -->
         <mapping class="com.reclamation.entity.User"/>
         <mapping class="com.reclamation.entity.Reclamation"/>
         <mapping class="com.reclamation.entity.Commentaire"/>
