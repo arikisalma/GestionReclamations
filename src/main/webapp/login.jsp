@@ -1,5 +1,5 @@
-
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib uri="jakarta.tags.core" prefix="c" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -10,7 +10,14 @@
 
     <h1>Connexion</h1>
 
-    <form action="#" method="post">
+    <c:if test="${param.success == '1'}">
+        <p style="color:green;">Compte créé, vous pouvez vous connecter.</p>
+    </c:if>
+    <c:if test="${param.error == '1'}">
+        <p style="color:red;">Email ou mot de passe incorrect.</p>
+    </c:if>
+
+    <form action="${pageContext.request.contextPath}/login" method="post">
 
         <label>Email :</label>
         <input type="email" name="email" required>

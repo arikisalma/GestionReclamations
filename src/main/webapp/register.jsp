@@ -1,5 +1,5 @@
-
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib uri="jakarta.tags.core" prefix="c" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -10,7 +10,11 @@
 
     <h1>Créer un compte</h1>
 
-    <form action="#" method="post">
+    <c:if test="${param.error == '1'}">
+        <p style="color:red;">Inscription impossible : champs invalides ou email déjà utilisé.</p>
+    </c:if>
+
+    <form action="${pageContext.request.contextPath}/register" method="post">
 
         <label>Nom :</label>
         <input type="text" name="nom" required>
