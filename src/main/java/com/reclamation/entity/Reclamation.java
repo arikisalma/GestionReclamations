@@ -1,16 +1,42 @@
-
 package com.reclamation.entity;
 
-import java.sql.Timestamp;
+import jakarta.persistence.*;
 
+import java.sql.Timestamp;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = "reclamations")
 public class Reclamation {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+
+    @Column(nullable = false, length = 150)
     private String titre;
+
+    @Column(columnDefinition = "TEXT")
     private String description;
-    private String statut;
-    private Timestamp dateCreation;
+
+    // EN_ATTENTE, EN_COURS, RESOLUE, REJETEE
+    @Column(nullable = false, length = 20)
+    private String statut = "EN_ATTENTE";
+
+    @Column(name = "date_creation", nullable = false)
+    private Timestamp dateCreation = new Timestamp(System.currentTimeMillis());
+
+    // Plusieurs réclamations -> un utilisateur (clé étrangère user_id)
+    @ManyToOne
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
+
+    @OneToMany(mappedBy = "reclamation", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Commentaire> commentaires = new ArrayList<>();
+
+    @OneToMany(mappedBy = "reclamation", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<HistoriqueStatut> historique = new ArrayList<>();
 
     public Reclamation() {
     }
@@ -25,51 +51,27 @@ public class Reclamation {
         this.user = user;
     }
 
-    public int getId() {
-        return id;
-    }
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
 
-    public void setId(int id) {
-        this.id = id;
-    }
+    public String getTitre() { return titre; }
+    public void setTitre(String titre) { this.titre = titre; }
 
-    public String getTitre() {
-        return titre;
-    }
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
 
-    public void setTitre(String titre) {
-        this.titre = titre;
-    }
+    public String getStatut() { return statut; }
+    public void setStatut(String statut) { this.statut = statut; }
 
-    public String getDescription() {
-        return description;
-    }
+    public Timestamp getDateCreation() { return dateCreation; }
+    public void setDateCreation(Timestamp dateCreation) { this.dateCreation = dateCreation; }
 
-    public void setDescription(String description) {
-        this.description = description;
-    }
+    public User getUser() { return user; }
+    public void setUser(User user) { this.user = user; }
 
-    public String getStatut() {
-        return statut;
-    }
+    public List<Commentaire> getCommentaires() { return commentaires; }
+    public void setCommentaires(List<Commentaire> commentaires) { this.commentaires = commentaires; }
 
-    public void setStatut(String statut) {
-        this.statut = statut;
-    }
-
-    public Timestamp getDateCreation() {
-        return dateCreation;
-    }
-
-    public void setDateCreation(Timestamp dateCreation) {
-        this.dateCreation = dateCreation;
-    }
-
-    public User getUser() {
-        return user;
-    }
-
-    public void setUser(User user) {
-        this.user = user;
-    }
+    public List<HistoriqueStatut> getHistorique() { return historique; }
+    public void setHistorique(List<HistoriqueStatut> historique) { this.historique = historique; }
 }
