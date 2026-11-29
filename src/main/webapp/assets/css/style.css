@@ -1,0 +1,344 @@
+
+/* =========================
+   1. GLOBAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f5f5;
+    color: #292936;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: auto;
+}
+
+/* =========================
+   2. AUTHENTIFICATION
+========================= */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #f8eaea, #f7f5f5);
+}
+
+.auth-card {
+    background: white;
+    width: 100%;
+    max-width: 440px;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.07);
+}
+
+.logo {
+    color: #e49ea9;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.auth-card h1 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #777;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* =========================
+   3. FORMULAIRES
+========================= */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    outline: none;
+    background: white;
+    font-size: 15px;
+}
+
+.form-control:focus {
+    border-color: #a15b65;
+    box-shadow: 0 0 0 3px rgba(159,38,57,0.1);
+}
+
+/* =========================
+   4. BOUTONS
+========================= */
+
+.btn {
+    display: inline-block;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+    text-align: center;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background-color: #da7888;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #c96577;
+}
+
+.btn-secondary {
+    background: #f8eaea;
+    color: #a15b65;
+}
+
+.btn-danger {
+    background: #fde8e8;
+    color: #a83245;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* =========================
+   5. MESSAGES
+========================= */
+
+.alert {
+    padding: 13px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+}
+
+.alert-error {
+    background: #fde8e8;
+    color: #a83245;
+}
+
+.alert-success {
+    background: #e3f5e9;
+    color: #28734a;
+}
+
+/* =========================
+   6. LIENS
+========================= */
+
+.auth-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #777;
+}
+
+.auth-footer a {
+    color: #dc929e;
+    font-weight: bold;
+}
+
+/* =========================
+   7. BARRE DE NAVIGATION
+========================= */
+
+.navbar {
+    background: white;
+    padding: 18px 0;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.navbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.navbar .logo {
+    margin: 0;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* =========================
+   8. TABLEAU DE BORD
+========================= */
+
+.dashboard {
+    padding: 40px 0;
+}
+
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.welcome p {
+    color: #777;
+}
+
+.section-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+.section-title {
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   9. RECLAMATIONS
+========================= */
+
+.reclamation-card {
+    background: white;
+    padding: 22px;
+    border-radius: 13px;
+    border: 1px solid #eee;
+    margin-bottom: 15px;
+}
+
+.reclamation-card h3 {
+    margin-bottom: 8px;
+}
+
+.reclamation-card p {
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.reclamation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* =========================
+   10. STATUTS
+========================= */
+
+.status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-attente {
+    background: #fff1d6;
+    color: #95630a;
+}
+
+.status-cours {
+    background: #e4efff;
+    color: #315d9b;
+}
+
+.status-resolue {
+    background: #e3f5e9;
+    color: #28734a;
+}
+
+.status-rejetee {
+    background: #fde8e8;
+    color: #a83245;
+}
+
+/* =========================
+   11. TABLEAU ADMIN
+========================= */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.data-table th,
+.data-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.data-table th {
+    background: #f8eaea;
+    color: #70434a;
+}
+
+.data-table tr:hover {
+    background: #fffafa;
+}
+
+/* =========================
+   12. RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+    .auth-card {
+        padding: 25px;
+    }
+
+    .navbar-content {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .dashboard {
+        padding: 25px 0;
+    }
+}
