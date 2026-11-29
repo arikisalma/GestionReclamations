@@ -16,7 +16,7 @@
         </property>
 
         <property name="hibernate.connection.username">root</property>
-        <property name="hibernate.connection.password">CHANGE_ME_LOCALLY</property>
+        <property name="hibernate.connection.password">atbc1200</property>
 
         <!-- Dialecte MySQL -->
         <property name="hibernate.dialect">
