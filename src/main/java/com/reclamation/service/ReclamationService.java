@@ -107,11 +107,12 @@ public class ReclamationService {
             throw new IllegalArgumentException("Statut obligatoire.");
         }
 
+        // Les statuts autorisés dans le projet
         List<String> statutsValides = List.of(
                 "EN_ATTENTE",
                 "EN_COURS",
-                "TRAITEE",
-                "REFUSEE"
+                "RESOLUE",
+                "REJETEE"
         );
 
         if (!statutsValides.contains(nouveauStatut)) {

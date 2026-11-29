@@ -47,6 +47,38 @@ public class UserService {
 
         userDao.save(user);
     }
+    // CREER UN COMPTE ADMINISTRATEUR
+    public void createAdmin(String nom, String prenom, String email, String password) {
+
+        if (nom == null || nom.trim().isEmpty()
+                || prenom == null || prenom.trim().isEmpty()
+                || email == null || email.trim().isEmpty()
+                || password == null || password.isEmpty()) {
+
+            throw new IllegalArgumentException("Tous les champs sont obligatoires.");
+        }
+
+        // Vérifier si l'email existe déjà
+        if (userDao.findByEmail(email.trim()) != null) {
+            throw new IllegalArgumentException("Cet email existe déjà.");
+        }
+
+        // Créer le compte
+        User admin = new User();
+
+        admin.setNom(nom);
+        admin.setPrenom(prenom);
+        admin.setEmail(email.trim());
+
+        // Hacher le mot de passe
+        admin.setPasswordHash(hashPassword(password));
+
+        // Attribuer le rôle administrateur
+        admin.setRole("ADMIN");
+
+        // Enregistrer dans la base de données
+        userDao.save(admin);
+    }
 
     // CONNEXION
     public User login(String email, String password) {

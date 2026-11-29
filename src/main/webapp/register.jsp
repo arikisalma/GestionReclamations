@@ -1,44 +1,121 @@
+
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
-    <title>Inscription</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inscription | ReclaManager</title>
+
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/assets/css/style.css">
 </head>
+
 <body>
 
-    <h1>Créer un compte</h1>
+<div class="auth-container">
 
-    <c:if test="${param.error == '1'}">
-        <p style="color:red;">Inscription impossible : champs invalides ou email déjà utilisé.</p>
-    </c:if>
+    <div class="auth-card">
 
-    <form action="${pageContext.request.contextPath}/register" method="post">
+        <div class="logo">ReclaManager.</div>
 
-        <label>Nom :</label>
-        <input type="text" name="nom" required>
-        <br><br>
+        <h1>Créer un compte</h1>
 
-        <label>Prénom :</label>
-        <input type="text" name="prenom" required>
-        <br><br>
+        <p class="subtitle">
+            Inscrivez-vous pour déposer et suivre vos réclamations.
+        </p>
 
-        <label>Email :</label>
-        <input type="email" name="email" required>
-        <br><br>
+        <c:if test="${not empty erreur}">
+            <div class="alert alert-error">
+                <c:out value="${erreur}"/>
+            </div>
+        </c:if>
 
-        <label>Mot de passe :</label>
-        <input type="password" name="password" required>
-        <br><br>
+        <form action="${pageContext.request.contextPath}/register"
+              method="post">
 
-        <button type="submit">S'inscrire</button>
+            <div class="form-group">
 
-    </form>
+                <label for="nom">Nom</label>
 
-    <p>Vous avez déjà un compte ?
-        <a href="login.jsp">Se connecter</a>
-    </p>
+                <input
+                    type="text"
+                    id="nom"
+                    name="nom"
+                    class="form-control"
+                    placeholder="Votre nom"
+                    value="<c:out value='${param.nom}'/>"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="prenom">Prénom</label>
+
+                <input
+                    type="text"
+                    id="prenom"
+                    name="prenom"
+                    class="form-control"
+                    placeholder="Votre prénom"
+                    value="<c:out value='${param.prenom}'/>"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="email">Adresse e-mail</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form-control"
+                    placeholder="exemple@email.com"
+                    value="<c:out value='${param.email}'/>"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">Mot de passe</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="form-control"
+                    placeholder="Choisissez un mot de passe"
+                    required>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+                Créer mon compte
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+
+            Vous avez déjà un compte ?
+
+            <a href="${pageContext.request.contextPath}/login">
+                Se connecter
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
 
 </body>
 </html>
