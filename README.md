@@ -61,6 +61,7 @@ The project follows the **MVC (Model – View – Controller)** design pattern t
 ```bash
 git clone https://github.com/arikisalma/GestionReclamations.git
 ```
+
 **2. Create the database**
 ```sql
 CREATE DATABASE gestion_reclamations;
