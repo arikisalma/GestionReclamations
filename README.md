@@ -67,8 +67,10 @@ CREATE DATABASE gestion_reclamations;
 ```
 **3. Configure the MySQL connection**
 Update the database connection settings in `hibernate.cfg.xml` using your own credentials.
+
 **4. Open the project**
 Import the project into IntelliJ IDEA as a Maven project and allow Maven to download the required dependencies.
+
 **5. Run the application**
 Configure Apache Tomcat 10, deploy the project, and start the server.
 Then access the application at:
@@ -80,10 +82,10 @@ http://localhost:8080/GestionReclamations/
 <p align="center">
   <strong>ARIKI SALMA</strong> · <strong>BAZZI HAJAR</strong>
   <br>
-  Étudiantes ingénieures – Développement Logiciel et Applicatif
+  Software Engineering Students – Software and Application Development
   <br>
-  École Nationale des Sciences Appliquées d'Agadir
+  National School of Applied Sciences of Agadir (ENSA Agadir)
 </p>
 <p align="center">
-  <em>Année universitaire 2026–2027</em>
+  <em>Academic Year 2026–2027</em>
 </p>
